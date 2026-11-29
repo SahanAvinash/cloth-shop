@@ -1,3 +1,4 @@
+
 const cloudinary = require("../config/cloudinary");
 
 const uploadImage = async (req, res) => {
@@ -9,11 +10,16 @@ const uploadImage = async (req, res) => {
       });
     }
 
+    // Separate folders for product and profile images
+    const folder = req.originalUrl.includes("/profile")
+      ? "clothing-store/profiles"
+      : "clothing-store/products";
+
     const result = await new Promise((resolve, reject) => {
       cloudinary.uploader
         .upload_stream(
           {
-            folder: "clothing-store/products",
+            folder,
             resource_type: "image",
           },
           (error, result) => {

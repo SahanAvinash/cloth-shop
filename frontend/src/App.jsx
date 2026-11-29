@@ -7,6 +7,7 @@ import NewArrivals from "./components/NewArrivals";
 import Footer from "./components/Footer";
 import Categories from "./components/Categories";
 import Login from "./pages/auth/Login";
+import Profile from "./pages/customer/Profile";
 
 function HomePage() {
   return (
@@ -40,8 +41,8 @@ function App() {
       />
 
       <Route
-        path="/account"
-        element={<div>Customer Account</div>}
+        path="/profile"
+        element={<Profile />}
       />
     </Routes>
   );
